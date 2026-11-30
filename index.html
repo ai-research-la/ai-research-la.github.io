@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI料金まるわかり比較｜AI比較ラボ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6efdb;
+        --grid: rgba(22, 41, 79, 0.09);
+        --surface: #fffdf4;
+        --surface-2: #f1ead3;
+        --ink: #1c2a44;
+        --ink-soft: #4c5a7d;
+        --navy: #16294f;
+        --blue: #1d55c0;
+        --blue-deep: #123a86;
+        --blue-soft: #d3e1fb;
+        --blue-pale: #e8effc;
+        --line: #b7c2d9;
+        --line-soft: #d5dbe9;
+        --yellow: #ffd23f;
+        --yellow-soft: #fdf0bd;
+        --amber: #b06f00;
+        --green: #1e7d4f;
+        --shadow: 0 2px 0 rgba(22, 41, 79, 0.10), 0 10px 24px rgba(22, 41, 79, 0.07);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1428;
+          --grid: rgba(150, 185, 255, 0.08);
+          --surface: #12203c;
+          --surface-2: #16294e;
+          --ink: #f2ecd9;
+          --ink-soft: #a9b8d4;
+          --navy: #8fb0ea;
+          --blue: #8db1f7;
+          --blue-deep: #b9cff9;
+          --blue-soft: #22386b;
+          --blue-pale: #182a4e;
+          --line: #3a5484;
+          --line-soft: #2a4066;
+          --yellow: #ffd23f;
+          --yellow-soft: #4a3a08;
+          --amber: #f5b94e;
+          --green: #6fd598;
+          --shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.30);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: var(--ink);
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+        line-height: 1.7;
+        font-size: 16px;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .gothic { font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+      main { max-width: 880px; margin: 0 auto; padding: 20px 16px 56px; }
+      section { scroll-margin-top: 110px; }
+
+      /* ---------- Site header ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 60;
+        background: var(--navy);
+        border-bottom: 3px double var(--yellow);
+        box-shadow: 0 2px 12px rgba(22, 41, 79, 0.28);
+      }
+      .sh-inner {
+        max-width: 880px; margin: 0 auto; padding: 9px 16px;
+        display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap;
+      }
+      .sh-name {
+        color: var(--bg); text-decoration: none;
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900;
+        font-size: 16.5px; letter-spacing: 0.01em; line-height: 1.4;
+      }
+      .sh-name .sh-lab { font-size: 13.5px; font-weight: 700; opacity: 0.85; }
+      .sh-nav { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-left: auto; }
+      .sh-nav a {
+        color: var(--bg); text-decoration: none; font-weight: 700; font-size: 13.5px;
+        padding: 7px 9px; border-radius: 5px; opacity: 0.88; line-height: 1.3;
+      }
+      .sh-nav a:active { background: rgba(127, 160, 220, 0.35); opacity: 1; }
+
+      /* ---------- About ---------- */
+      .about-text { margin: 0 0 10px; font-size: 14.5px; }
+      .about-text:last-child { margin-bottom: 0; }
+
+      /* ---------- Hero : lab note sheet ---------- */
+      .hero {
+        background: var(--surface);
+        border: 2px solid var(--navy);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 20px 22px;
+        position: relative;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 5px;
+        border: 1px solid var(--line-soft); border-radius: 6px;
+        pointer-events: none;
+      }
+      .hero-meta {
+        display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
+        color: var(--blue); text-transform: uppercase;
+        border-bottom: 1.5px solid var(--navy);
+        padding-bottom: 9px; margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+        font-weight: 900;
+        font-size: clamp(26px, 6.4vw, 40px);
+        line-height: 1.35;
+        margin: 0 0 10px;
+        color: var(--blue-deep);
+        letter-spacing: 0.01em;
+      }
+      .hero h1 .yen {
+        background: var(--yellow); color: #16294f;
+        padding: 0 6px; border-radius: 4px;
+        box-decoration-break: clone; -webkit-box-decoration-break: clone;
+      }
+      .hero p { margin: 0; color: var(--ink-soft); font-size: 15px; position: relative; z-index: 1; }
+      .quickfacts {
+        display: grid; gap: 10px; margin-top: 18px;
+        grid-template-columns: 1fr; position: relative; z-index: 1;
+      }
+      @media (min-width: 640px) { .quickfacts { grid-template-columns: 1fr 1fr; } }
+      .qf {
+        background: var(--blue-pale); border: 1.5px solid var(--line);
+        border-radius: 6px; padding: 11px 14px;
+        font-size: 14.5px;
+      }
+      .qf .qf-tag {
+        display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em;
+        color: var(--blue); margin-bottom: 3px;
+      }
+      .qf b { color: var(--blue-deep); font-size: 16.5px; }
+
+      /* ---------- Sections : report rules ---------- */
+      section { margin-top: 40px; }
+      h2 {
+        font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+        font-weight: 900; font-size: 21px; margin: 0 0 8px;
+        display: flex; align-items: center; gap: 10px;
+        border-bottom: 2px solid var(--navy);
+        padding-bottom: 8px;
+      }
+      h2 .num {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        background: var(--navy); color: var(--bg); flex: none;
+        padding: 3px 9px; border-radius: 4px;
+        font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em;
+      }
+      @media (prefers-color-scheme: dark) { h2 .num { color: #0a1428; } }
+      h2 .h-en {
+        margin-left: auto; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+        color: var(--ink-soft); text-transform: uppercase; white-space: nowrap;
+      }
+      .sec-lead { margin: 0 0 14px; color: var(--ink-soft); font-size: 14.5px; }
+
+      .panel {
+        background: var(--surface); border: 1.5px solid var(--navy);
+        border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow);
+      }
+
+      /* ---------- Budget ---------- */
+      .budget-now { text-align: center; margin-bottom: 6px; }
+      .budget-now .label {
+        font-size: 12px; color: var(--ink-soft); letter-spacing: 0.1em;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600;
+      }
+      .budget-now .value {
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900;
+        font-size: 34px; color: var(--blue-deep); line-height: 1.25;
+      }
+      input[type="range"] {
+        width: 100%; min-height: 44px; accent-color: var(--blue);
+        cursor: pointer; margin: 2px 0 0;
+      }
+      .ticks {
+        display: flex; justify-content: space-between; gap: 2px; margin-top: 2px;
+      }
+      .ticks button {
+        flex: 1; min-height: 40px; border: 0; background: transparent; cursor: pointer;
+        font: inherit; font-size: 11.5px; color: var(--ink-soft); padding: 6px 1px;
+        border-radius: 6px; line-height: 1.3;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600;
+      }
+      .ticks button.on { color: var(--blue-deep); font-weight: 700; background: var(--blue-pale); box-shadow: inset 0 0 0 1.5px var(--blue); }
+      .budget-result { text-align: center; margin: 12px 0 0; font-size: 14.5px; }
+      .budget-result b { color: var(--blue-deep); font-size: 17px; }
+      .budget-note { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+
+      /* ---------- Chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .chip {
+        min-height: 48px; padding: 10px 17px; border-radius: 8px; cursor: pointer;
+        border: 2px solid var(--navy); background: var(--surface); color: var(--navy);
+        font: inherit; font-weight: 700; font-size: 15px;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        box-shadow: 0 2px 0 rgba(22, 41, 79, 0.18);
+      }
+      @media (prefers-color-scheme: dark) { .chip { color: var(--ink); box-shadow: 0 2px 0 rgba(0,0,0,0.4); } }
+      .chip.on { background: var(--navy); color: var(--bg); }
+      @media (prefers-color-scheme: dark) { .chip.on { color: #0a1428; } }
+      .chip.svc-chip { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+      .chip-hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); min-height: 1.4em; }
+
+      /* ---------- Plan cards : specimen cards ---------- */
+      .cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 680px) { .cards { grid-template-columns: 1fr 1fr; } }
+      .card {
+        background: var(--surface); border: 1.5px solid var(--navy);
+        border-radius: var(--radius); padding: 0 18px 14px; box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+        transition: opacity .25s ease, border-color .25s ease, box-shadow .25s ease;
+      }
+      .card.hidden { display: none; }
+      .card.in-budget { box-shadow: 0 0 0 2px var(--yellow), var(--shadow); }
+      .card.dim { opacity: 0.42; }
+      .card.marked { box-shadow: 0 0 0 2px var(--blue), var(--shadow); }
+      .card-top {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        margin: 0 -18px 4px; padding: 9px 14px;
+        background: var(--blue-pale);
+        border-bottom: 1.5px dashed var(--line);
+      }
+      .spec-no {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+        color: var(--blue-deep);
+      }
+      .svc {
+        font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+        background: var(--navy); color: var(--bg);
+      }
+      @media (prefers-color-scheme: dark) { .svc { color: #0a1428; } }
+      .badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+      .badge {
+        display: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px;
+      }
+      .badge.budget { background: var(--yellow); color: #16294f; box-shadow: inset 0 0 0 1.5px #16294f; }
+      .badge.use { background: var(--blue); color: #fff; }
+      @media (prefers-color-scheme: dark) { .badge.use { color: #0a1428; } }
+      .card.in-budget .badge.budget { display: inline-block; }
+      .card.marked .badge.use { display: inline-block; }
+      .stamp {
+        margin-left: auto; flex: none;
+        font-size: 11px; font-weight: 900; letter-spacing: 0.22em;
+        color: var(--blue); border: 2px solid var(--blue); border-radius: 5px;
+        padding: 2px 7px 2px 9px; transform: rotate(-6deg);
+        outline: 1px solid var(--blue); outline-offset: -4.5px;
+        opacity: 0.85; user-select: none;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+      }
+      .badges + .stamp { margin-left: 8px; }
+      .svc-desc {
+        margin: 9px 0 0; font-size: 12.5px; color: var(--ink-soft); line-height: 1.6;
+      }
+      .plan-name {
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900;
+        font-size: 20px; margin: 6px 0 0;
+      }
+      .price {
+        font-family: "IBM Plex Mono", "Zen Kaku Gothic New", sans-serif; font-weight: 700;
+        font-size: 34px; color: var(--blue-deep); line-height: 1.2; margin: 2px 0 0;
+        letter-spacing: -0.01em;
+      }
+      .price-sub { font-size: 14px; color: var(--amber); font-weight: 700; margin: 2px 0 0; }
+      .feature { margin: 10px 0 0; font-size: 14.5px; }
+      .usd-note { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); }
+      .caution {
+        margin: 10px 0 0; font-size: 13px; font-weight: 700;
+        background: var(--yellow-soft); border: 1.5px dashed var(--amber);
+        border-radius: 6px; padding: 8px 12px;
+      }
+      .fit {
+        margin: 10px 0 0; font-size: 14px; color: var(--ink-soft);
+        border-top: 1.5px dashed var(--line); padding-top: 9px;
+      }
+      .fit b { color: var(--ink); }
+
+      /* ---------- Table : data sheet ---------- */
+      .table-wrap {
+        background: var(--surface); border: 1.5px solid var(--navy);
+        border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+      th:nth-child(1), td:nth-child(1) { width: 33%; }
+      th:nth-child(2), td:nth-child(2) { width: 30%; }
+      th:nth-child(3), td:nth-child(3) { width: 37%; }
+      th, td { padding: 11px 10px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+      thead th {
+        background: var(--navy); color: var(--bg); font-size: 12.5px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        letter-spacing: 0.1em; font-weight: 700;
+        border-bottom: 3px double var(--bg);
+      }
+      @media (prefers-color-scheme: dark) { thead th { color: #0a1428; border-bottom-color: #0a1428; } }
+      tbody tr + tr { border-top: 1px solid var(--line-soft); }
+      tbody tr:nth-child(even) { background: var(--surface-2); }
+      td.price-cell {
+        font-weight: 700; color: var(--blue-deep); font-size: 14.5px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      td .t-plan { font-weight: 700; }
+      td .t-svc {
+        display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 600;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.02em;
+      }
+      td.memo { color: var(--ink-soft); font-size: 13px; }
+
+      /* ---------- Links ---------- */
+      .links { display: grid; gap: 12px; }
+      a.link-card {
+        display: flex; align-items: center; gap: 12px; text-decoration: none;
+        background: var(--surface); border: 1.5px solid var(--navy); color: var(--ink);
+        border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+        min-height: 56px;
+      }
+      a.link-card:active { background: var(--blue-pale); }
+      .link-card .lc-tag {
+        flex: none; font-size: 11.5px; font-weight: 700; color: var(--bg); background: var(--navy);
+        border-radius: 4px; padding: 4px 9px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+      }
+      @media (prefers-color-scheme: dark) { .link-card .lc-tag { color: #0a1428; } }
+      .link-card .lc-tag.tool { background: var(--yellow); color: #16294f; box-shadow: inset 0 0 0 1.5px #16294f; }
+      .link-card .lc-title { font-weight: 700; font-size: 15.5px; line-height: 1.45; }
+      .link-card .lc-arrow { margin-left: auto; color: var(--blue); font-weight: 800; flex: none; }
+
+      /* ---------- Share ---------- */
+      .share-box {
+        background: var(--blue-pale); border: 1.5px dashed var(--navy);
+        border-radius: var(--radius); padding: 16px;
+      }
+      .share-text { margin: 0; font-size: 15px; white-space: pre-wrap; }
+      .share-blank {
+        display: block; margin-top: 10px; border: 1.5px dashed var(--ink-soft);
+        border-radius: 6px; padding: 8px 12px; color: var(--ink-soft); font-size: 13.5px;
+        background: var(--surface);
+      }
+      .copy-btn {
+        margin-top: 14px; width: 100%; min-height: 52px; border: 0; cursor: pointer;
+        background: var(--navy); color: var(--bg); border-radius: 8px;
+        font: inherit; font-weight: 900; font-size: 16px;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        box-shadow: 0 3px 0 rgba(22, 41, 79, 0.35);
+      }
+      @media (prefers-color-scheme: dark) { .copy-btn { color: #0a1428; } }
+      .copy-btn.done { background: var(--green); color: #fff; }
+      .share-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+
+      /* ---------- Footer note ---------- */
+      .notice {
+        margin-top: 44px; background: var(--yellow-soft); border: 1.5px solid var(--amber);
+        border-radius: var(--radius); padding: 14px 16px; font-size: 14px;
+      }
+      .notice b {
+        display: block; margin-bottom: 4px;
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900;
+      }
+      .notice b .mono {
+        font-size: 10.5px; letter-spacing: 0.16em; color: var(--amber);
+        font-weight: 700; margin-right: 8px; vertical-align: 2px;
+      }
+      .notice p { margin: 0; }
+      footer { margin-top: 22px; text-align: center; color: var(--ink-soft); font-size: 13px; }
+      footer a { color: var(--blue); }
+      footer .f-mono {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 10.5px; letter-spacing: 0.18em; display: block; margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="sh-inner">
+        <a class="sh-name" href="#top">AI料金まるわかり比較<span class="sh-lab">｜AI比較ラボ</span></a>
+        <nav class="sh-nav" aria-label="ページ内メニュー">
+          <a href="#plans">料金カード</a>
+          <a href="#use">使い方で選ぶ</a>
+          <a href="#table">比較表</a>
+          <a href="#links">関連リンク</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <div class="hero-meta"><span>AI Price Lab</span><span>Lab Note / Price Data</span></div>
+        <h1>AIの料金、<span class="yen">円</span>で並べて比べる</h1>
+        <p>ChatGPT・Claude・Gemini・Muse、Grok・Poe・Mistral・Microsoft・Perplexity・DeepSeekに、Kimi・Character.AI・Notion・You.com・Qwen・Apple・Z.aiを加えた18サービスの料金まとめサイトです。有料プランの月額を円表示でそろえ、ドル建てのプランは目安の円換算も正直に書いています。</p>
+        <div class="quickfacts">
+          <div class="qf"><span class="qf-tag">DATA 01</span>掲載プラン総数は <b>全35プラン</b>（18サービス分）</div>
+          <div class="qf"><span class="qf-tag">DATA 02</span>最終確認日：<b>2026年11月30日</b>（公式情報で確認）</div>
+        </div>
+      </div>
+
+      <section aria-labelledby="h-budget">
+        <h2 id="h-budget"><span class="num">01</span>予算で選ぶ<span class="h-en">Budget</span></h2>
+        <p class="sec-lead">月に払える金額を動かすと、その予算で使えるプランだけが目立つようになります。</p>
+        <div class="panel">
+          <div class="budget-now">
+            <div class="label">YOUR BUDGET</div>
+            <div class="value" id="budgetValue">上限なし</div>
+          </div>
+          <input type="range" id="budgetRange" min="0" max="6" step="1" value="6" aria-label="予算を選ぶスライダー" />
+          <div class="ticks" id="budgetTicks" role="group" aria-label="予算の候補"></div>
+          <p class="budget-result" id="budgetResult"></p>
+          <p class="budget-note">※ドル建てプランは目安の円換算で判定しています（Qwen Lite＝約600円台、Grok Plus＝約1,000円台、Claude Pro／Muse Power／Perplexity Pro／Kimi Plus／You.com Pro／Qwen Plus＝約3,000円台、Z.ai GLM Coding Plan Lite＝約2,500円台、Qwen Pro＝約1万4,000円台、Character.AI c.ai+は月換算 約7.92ドルで判定など）。ドル請求なので、実際の請求額は為替や税で変わります。</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-svc">
+        <h2 id="h-svc"><span class="num">02</span>サービスで絞る<span class="h-en">Service Filter</span></h2>
+        <p class="sec-lead">気になるサービスだけのプランを表示します。</p>
+        <div class="chips" id="svcChips" role="group" aria-label="サービスで絞るボタン"></div>
+        <p class="chip-hint" id="svcCount"></p>
+      </section>
+
+      <section id="use" aria-labelledby="h-use">
+        <h2 id="h-use"><span class="num">03</span>使い方で選ぶ<span class="h-en">Use Case</span></h2>
+        <p class="sec-lead">やりたいことを押すと、向いているプランのカードに印がつきます。もう一度押すと解除されます。</p>
+        <div class="chips" id="useChips" role="group" aria-label="使い方で選ぶボタン"></div>
+        <p class="chip-hint" id="chipHint"></p>
+      </section>
+
+      <section id="plans" aria-labelledby="h-plans">
+        <h2 id="h-plans"><span class="num">04</span>プラン一覧<span class="h-en">Specimens</span></h2>
+        <p class="sec-lead">有料プラン21こ、無料プラン13こ、Apple Intelligenceを合わせて全35件です。いちばん安い有料プランはQwen Liteの月4ドル（目安 約600円台）。金額は月額表示が基本です（Poeは年払いプランの月換算、Character.AIは年額＋月換算で表示、Qwenの価格はApp Store価格で国やストアで変わります）。</p>
+        <div class="cards" id="planCards"></div>
+      </section>
+
+      <section id="table" aria-labelledby="h-table">
+        <h2 id="h-table"><span class="num">05</span>安い順の比較表<span class="h-en">Data Sheet</span></h2>
+        <p class="sec-lead">全プランを月額の安い順に並べました。ドル建てプランは目安の円換算で並べ、ドル表記も併記しています。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">プラン</th><th scope="col">月額</th><th scope="col">ひとこと</th></tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="links" aria-labelledby="h-links">
+        <h2 id="h-links"><span class="num">06</span>もっと詳しく<span class="h-en">References</span></h2>
+        <p class="sec-lead">料金の考え方や選び方は、AI比較ラボのnote記事と診断ツールでくわしくどうぞ。</p>
+        <div class="links">
+          <a class="link-card" href="https://note.com/ai_research_labo/n/n9376f54ff964" target="_blank" rel="noopener">
+            <span class="lc-tag">note</span>
+            <span class="lc-title">有料プランの記事を読む</span>
+            <span class="lc-arrow">→</span>
+          </a>
+          <a class="link-card" href="https://note.com/ai_research_labo/n/n90897949cb64" target="_blank" rel="noopener">
+            <span class="lc-tag">note</span>
+            <span class="lc-title">安いプランの記事を読む</span>
+            <span class="lc-arrow">→</span>
+          </a>
+          <a class="link-card" href="https://note.com/ai_research_labo/n/na623551e8127" target="_blank" rel="noopener">
+            <span class="lc-tag">note</span>
+            <span class="lc-title">対決記事：Claudeに聞いた「課金するなら1つだけ、どっち？」</span>
+            <span class="lc-arrow">→</span>
+          </a>
+          <a class="link-card" href="https://muse.ai/s/aixuan-bizhen-duan-turu-mz6x05wxzxyxhtxk/c9WQJQU2SO-dGoMu8Z24iEl0k7brqOPyzIp-2Z76n5I" target="_blank" rel="noopener">
+            <span class="lc-tag tool">診断</span>
+            <span class="lc-title">AI選び診断ツール：5つの質問で自分に合うAIがわかる</span>
+            <span class="lc-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-share">
+        <h2 id="h-share"><span class="num">07</span>Threadsでシェア<span class="h-en">Share</span></h2>
+        <p class="sec-lead">この文をコピーして、そのままThreadsに貼れます。</p>
+        <div class="share-box">
+          <p class="share-text" id="shareText">AIの料金、円で並べて比べられるページ作った。18サービス・35プラン分。いちばん安い有料はQwen Liteの月4ドル、完全無料のやつもある。並べると違いが見える</p>
+          <span class="share-blank">（ここにこのページのリンクを貼ってください）</span>
+          <button class="copy-btn" id="copyBtn" type="button">シェア文をコピーする</button>
+          <p class="share-note">コピーされるのは上の文章だけです。リンクは投稿するときに貼ってください。</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-about">
+        <h2 id="h-about"><span class="num">08</span>このサイトについて<span class="h-en">About</span></h2>
+        <div class="panel">
+          <p class="about-text">「AI料金まるわかり比較」は、AI比較ラボが各サービスの公式情報を確認して、料金を円の目安で整理したサイトです。ドル建てのプランは、目安の円換算を併記しています。</p>
+          <p class="about-text">料金やプラン内容は変わることがあります。申し込みの前に、必ず公式サイトで最新の料金を確認してください。</p>
+        </div>
+      </section>
+
+      <div class="notice">
+        <b><span class="mono">NOTE</span>料金についての注意</b>
+        <p>2026年11月30日時点の情報です。料金は変わることがあるので、申し込み前に公式サイトで確認してください。ドル建てプランはドル請求なので、実際の金額は為替で変わります。</p>
+      </div>
+
+      <footer>
+        <span class="f-mono">AI HIKAKU LAB</span>
+        <p><a href="https://note.com/ai_research_labo" target="_blank" rel="noopener">AI比較ラボ（note）</a></p>
+        <p>© AI比較ラボ</p>
+      </footer>
+    </main>
+
+    <script>
+      // ===== 検証済みの料金データ（これ以外の価格・仕様は載せない） =====
+      // yen は予算判定・並び替え用の目安の円換算。ドル建ては brief の「○○円台」の下限値。
+      var PLANS = [
+        {
+          svc: "gemini", short: "Gemini", service: "Google（Gemini）", plan: "AI Plus", yen: 725,
+          price: "月725円", priceSub: "年払い7,250円なら月あたり約604円",
+          tablePrice: "月725円",
+          feature: "容量400GB。上限は無料プランの約2倍。",
+          fit: "とにかく安く有料プランを始めたい人",
+          tags: ["cheap"], memo: "年払いなら月あたり約604円・容量400GB"
+        },
+        {
+          svc: "chatgpt", short: "ChatGPT", service: "ChatGPT", plan: "Go", yen: 1400,
+          price: "月1,400円", priceSub: "",
+          tablePrice: "月1,400円",
+          feature: "画像・ファイル・データ分析の上限が無料プランより多い。広告が表示される場合がある。",
+          fit: "無料より多く使いたいけど、Plusは高いと感じる人",
+          tags: ["image", "cheap"], memo: "上限は無料より多め。広告が出る場合あり"
+        },
+        {
+          svc: "gemini", short: "Gemini", service: "Google（Gemini）", plan: "AI Pro", yen: 2900,
+          price: "月2,900円", priceSub: "",
+          tablePrice: "月2,900円",
+          feature: "Googleの有料プラン。Geminiをしっかり使いたい人向けの位置づけ。",
+          fit: "Geminiをメインで使っていきたい人",
+          tags: [], memo: "Googleの有料プラン"
+        },
+        {
+          svc: "chatgpt", short: "ChatGPT", service: "ChatGPT", plan: "Plus", yen: 3000,
+          price: "月3,000円", priceSub: "",
+          tablePrice: "月3,000円",
+          feature: "ChatGPTの有料プラン。AI比較ラボの対決記事では、Claude・ChatGPTの両方がこのプランを推した。",
+          fit: "迷ったらまず候補に入れたい人",
+          tags: ["writing", "image"], memo: "対決記事で両AIが推したプラン"
+        },
+        {
+          svc: "claude", short: "Claude", service: "Claude", plan: "Pro", yen: 3000, usd: true,
+          price: "月20ドル", priceSub: "目安 月3,000円台（ドル請求＋税）",
+          tablePrice: "月20ドル（目安 月3,000円台）",
+          feature: "日本ではドル請求＋消費税で、月3,000円台が目安。円建ての公式料金はなく、安いプランはない。",
+          fit: "文章づくりをClaudeでしたい人",
+          tags: ["writing"], memo: "ドル請求＋税。円建ての公式料金なし"
+        },
+        {
+          svc: "muse", short: "Muse", service: "Meta Muse", plan: "Power", yen: 3000, usd: true,
+          price: "月20ドル", priceSub: "目安 月3,000円台（ドル請求）",
+          tablePrice: "月20ドル（目安 月3,000円台）",
+          feature: "週5億トークン使える、Meta Museの有料プラン。",
+          fit: "Museをたくさん使いたい人",
+          tags: [], memo: "週5億トークン"
+        },
+        {
+          svc: "grok", short: "Grok", service: "Grok（X）", plan: "Plus", yen: 1000, usd: true,
+          price: "月8ドル", priceSub: "目安 約1,000円台",
+          tablePrice: "月8ドル（目安 約1,000円台）",
+          feature: "X（旧Twitter）と一体のAI。Xを使いながら、そのままAIにも聞ける。",
+          fit: "Xをよく使う人",
+          tags: ["x", "cheap"], memo: "Xと一体のAI"
+        },
+        {
+          svc: "grok", short: "Grok", service: "Grok（X）", plan: "Premium", yen: 4000, usd: true,
+          price: "月30ドル", priceSub: "目安 約4,000円台",
+          tablePrice: "月30ドル（目安 約4,000円台）",
+          feature: "Plusの4倍の利用量。X Premium+の特典つき。",
+          fit: "GrokもXも、たっぷり使いたい人",
+          tags: ["x"], memo: "Plusの4倍の利用量・X Premium+特典つき"
+        },
+        {
+          svc: "poe", short: "Poe", service: "Poe", plan: "ポイント制プラン", yen: 2500, usd: true,
+          price: "年199.99ドル", priceSub: "月換算 約16.67ドル（目安 約2,500円台）",
+          tablePrice: "年199.99ドル（月換算 約16.67ドル／目安 約2,500円台）",
+          feature: "ポイント制のサブスクで、月66万ポイント。GPT・Claude・Geminiなど複数のモデルを、1つの契約で使い分けられる。",
+          fit: "いろんなモデルを1つの契約で試したい人",
+          tags: ["multi"], memo: "月66万ポイント。複数モデルを使い分け"
+        },
+        {
+          svc: "mistral", short: "Mistral", service: "Mistral（フランス）", plan: "Vibe Pro", yen: 2000, usd: true,
+          price: "月14.99ドル", priceSub: "目安 約2,000円台",
+          tablePrice: "月14.99ドル（目安 約2,000円台）",
+          feature: "フランスのMistralが作るAIの有料プラン。主要AIの中で最安クラス。",
+          fit: "安く有料プランを始めたい人",
+          tags: ["cheap"], memo: "主要AIで最安クラス"
+        },
+        {
+          svc: "microsoft", short: "Microsoft", service: "Microsoft 365", plan: "Premium", yen: 3200,
+          price: "月3,200円", priceSub: "",
+          tablePrice: "月3,200円",
+          feature: "Word・ExcelなどOfficeアプリの中で、Copilotの高度な機能が使える個人向けプラン。",
+          fit: "WordやExcelの中でAIを使いたい人",
+          tags: ["office"], memo: "Officeの中でCopilotの高度な機能"
+        },
+        {
+          svc: "perplexity", short: "Perplexity", service: "Perplexity", plan: "Pro", yen: 3000, usd: true,
+          price: "月20ドル", priceSub: "目安 約3,000円台",
+          tablePrice: "月20ドル（目安 約3,000円台）",
+          feature: "出典リンクつきで答えるAI検索。答えの根拠を確認しながら調べられる。",
+          fit: "調べものを、根拠を見ながら確かめたい人",
+          tags: ["search"], memo: "出典リンクつきのAI検索"
+        },
+        {
+          svc: "muse", short: "Muse", service: "Meta Muse", plan: "Maximum", yen: 15000, usd: true,
+          price: "月100ドル", priceSub: "目安 約1万5,000円台",
+          tablePrice: "月100ドル（目安 約1万5,000円台）",
+          feature: "週30億トークン使える、Meta Museの最上位プラン。Power（週5億トークン）の上位にあたる。",
+          fit: "Museをとにかく大量に使いたい人",
+          tags: [], memo: "週30億トークン"
+        },
+        {
+          svc: "kimi", short: "Kimi", service: "Kimi（Moonshot AI）", plan: "Plus", yen: 3000, usd: true,
+          price: "月19ドル", priceSub: "目安 約3,000円台",
+          tablePrice: "月19ドル（目安 約3,000円台）",
+          feature: "中国のMoonshot AIのAI。長い文章の読み込みが得意。",
+          fit: "長い文章や資料を読み込ませたい人",
+          tags: ["long"], memo: "中国のMoonshot AI。長文の読み込みが得意"
+        },
+        {
+          svc: "character", short: "Character.AI", service: "Character.AI", plan: "c.ai+", yen: 1300, usd: true,
+          price: "年94.99ドル", priceSub: "月換算 約7.92ドル",
+          tablePrice: "年94.99ドル（月換算 約7.92ドル）",
+          feature: "キャラクターと会話するAIの有料プラン。広告なしで、上位モデルが使い放題。",
+          fit: "キャラクターとの会話を楽しみたい人",
+          tags: ["character"], memo: "広告なし・上位モデル使い放題"
+        },
+        {
+          svc: "notion", short: "Notion", service: "Notion", plan: "Business", yen: 3800,
+          price: "月3,800円", priceSub: "税別・1メンバーあたり（年払いなら月あたり3,150円）",
+          tablePrice: "月3,800円（税別）",
+          feature: "Notionの有料プラン。Notion AIはこのプラン以上に含まれる。",
+          fit: "Notionの中でAIも使いたい人",
+          tags: ["office"], memo: "Notion AIはこのプラン以上に含まれる",
+          note: "※AI単体の販売はありません。Notionのプランに含まれます。"
+        },
+        {
+          svc: "youcom", short: "You.com", service: "You.com", plan: "Pro", yen: 3000, usd: true,
+          price: "月20ドル", priceSub: "目安 約3,000円台",
+          tablePrice: "月20ドル（目安 約3,000円台）",
+          feature: "複数のAIモデルを切り替えて使えるAI検索。",
+          fit: "調べものをしながら、モデルも使い分けたい人",
+          tags: ["search", "multi"], memo: "複数モデルを切り替えるAI検索"
+        },
+        {
+          svc: "qwen", short: "Qwen", service: "Qwen", plan: "Lite", yen: 600, usd: true,
+          price: "月4ドル", priceSub: "目安 約600円台",
+          tablePrice: "月4ドル（目安 約600円台）",
+          feature: "Qwenの最安の有料プラン。無料で始められるが、有料プランもある（2026年10月から）。",
+          fit: "Qwenをいちばん安く有料で使いたい人",
+          tags: ["cheap"], memo: "最安の有料プラン。App Store価格",
+          note: "※価格はApp Store価格です。国やストアで変わります。"
+        },
+        {
+          svc: "qwen", short: "Qwen", service: "Qwen", plan: "Plus", yen: 3000, usd: true,
+          price: "月19ドル", priceSub: "目安 約3,000円台",
+          tablePrice: "月19ドル（目安 約3,000円台）",
+          feature: "Qwenの中間の有料プラン。Liteの上の位置づけ。",
+          fit: "Qwenをしっかり使いたい人",
+          tags: [], memo: "中間の有料プラン。App Store価格",
+          note: "※価格はApp Store価格です。国やストアで変わります。"
+        },
+        {
+          svc: "qwen", short: "Qwen", service: "Qwen", plan: "Pro", yen: 14000, usd: true,
+          price: "月99ドル", priceSub: "目安 約1万4,000円台",
+          tablePrice: "月99ドル（目安 約1万4,000円台）",
+          feature: "Qwenの最上位の有料プラン。",
+          fit: "Qwenをとことん使いたい人",
+          tags: [], memo: "最上位プラン。App Store価格",
+          note: "※価格はApp Store価格です。国やストアで変わります。"
+        },
+        {
+          svc: "zai", short: "Z.ai", service: "Z.ai（開発者向け）", plan: "GLM Coding Plan Lite", yen: 2500, usd: true,
+          price: "月18ドル", priceSub: "目安 約2,500円台",
+          tablePrice: "月18ドル（目安 約2,500円台）",
+          feature: "開発者向け（コーディング用）の定額プラン。",
+          fit: "コードを書く作業にAIを使いたい開発者",
+          tags: ["coding"], memo: "開発者向け（コーディング用）の定額プラン",
+          caution: "開発者向け（コーディング用）のプランです。一般向けのチャットプランとは別物なので、ふつうの会話用に探している人はご注意を。"
+        },
+        {
+          svc: "chatgpt", short: "ChatGPT", service: "ChatGPT", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにChatGPTを始められる。",
+          fit: "まずAIを触ってみたい人",
+          tags: ["free", "cheap"], memo: "まずはここから"
+        },
+        {
+          svc: "claude", short: "Claude", service: "Claude", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにClaudeを始められる。",
+          fit: "Claudeの文章の感じを試したい人",
+          tags: ["free", "cheap", "writing"], memo: "まずはここから"
+        },
+        {
+          svc: "gemini", short: "Gemini", service: "Gemini", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにGeminiを始められる。",
+          fit: "GoogleのAIを試したい人",
+          tags: ["free", "cheap"], memo: "まずはここから"
+        },
+        {
+          svc: "muse", short: "Muse", service: "Meta Muse", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料（利用量に上限あり）",
+          tablePrice: "0円",
+          feature: "無料プランがあるが、利用量に上限がある。",
+          fit: "Museがどんなものか試したい人",
+          tags: ["free", "cheap"], memo: "利用量に上限あり"
+        },
+        {
+          svc: "grok", short: "Grok", service: "Grok（X）", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料（制限つき）",
+          tablePrice: "0円",
+          feature: "無料プランがあるが、利用に制限がある。",
+          fit: "Grokをまず試したい人",
+          tags: ["free", "cheap", "x"], memo: "無料（制限つき）"
+        },
+        {
+          svc: "poe", short: "Poe", service: "Poe", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料（毎日ポイント付与）",
+          tablePrice: "0円",
+          feature: "無料プランがあり、毎日ポイントがもらえる。その範囲でいろんなモデルを試せる。",
+          fit: "お金をかけずにいろんなモデルを触りたい人",
+          tags: ["free", "cheap", "multi"], memo: "無料（毎日ポイント付与）"
+        },
+        {
+          svc: "mistral", short: "Mistral", service: "Mistral（フランス）", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにMistralのAIを始められる。",
+          fit: "Mistralを試したい人",
+          tags: ["free", "cheap"], memo: "まずはここから"
+        },
+        {
+          svc: "perplexity", short: "Perplexity", service: "Perplexity", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料（制限つき）",
+          tablePrice: "0円",
+          feature: "無料プランがあるが、利用に制限がある。",
+          fit: "AI検索をまず試したい人",
+          tags: ["free", "cheap", "search"], memo: "無料（制限つき）"
+        },
+        {
+          svc: "deepseek", short: "DeepSeek", service: "DeepSeek", plan: "チャット（完全無料）", yen: 0, free: true,
+          price: "0円", priceSub: "完全無料（有料プラン自体がない）",
+          tablePrice: "0円",
+          feature: "チャットは完全無料。消費者向けの有料プラン自体がない。",
+          fit: "お金をかけずにAIを試したい人",
+          tags: ["free", "cheap"], memo: "完全無料。有料プラン自体がない",
+          caution: "注意：中国のサービスで、データの保存先は中国です。"
+        },
+        {
+          svc: "kimi", short: "Kimi", service: "Kimi（Moonshot AI）", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにKimiを始められる。",
+          fit: "Kimiをまず試したい人",
+          tags: ["free", "cheap", "long"], memo: "まずはここから"
+        },
+        {
+          svc: "character", short: "Character.AI", service: "Character.AI", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料（広告あり）",
+          tablePrice: "0円",
+          feature: "無料プランがあるが、広告が表示される。",
+          fit: "キャラクターとの会話をまず試したい人",
+          tags: ["free", "cheap", "character"], memo: "無料（広告あり）"
+        },
+        {
+          svc: "youcom", short: "You.com", service: "You.com", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "お金をかけずにYou.comのAI検索を始められる。",
+          fit: "AI検索をまず試したい人",
+          tags: ["free", "cheap", "search"], memo: "まずはここから"
+        },
+        {
+          svc: "qwen", short: "Qwen", service: "Qwen", plan: "無料プラン", yen: 0, free: true,
+          price: "0円", priceSub: "無料",
+          tablePrice: "0円",
+          feature: "チャットは無料で使える。無料で始められるが、有料プラン（Lite／Plus／Pro）もある。",
+          fit: "お金をかけずにQwenを試したい人",
+          tags: ["free", "cheap"], memo: "チャット無料。有料プランもあり",
+          caution: "注意：中国Alibabaのサービスです。"
+        },
+        {
+          svc: "apple", short: "Apple", service: "Apple Intelligence", plan: "対応デバイスで利用", yen: 0,
+          price: "0円", priceSub: "サブスクではなく、追加料金なし",
+          tablePrice: "0円（追加料金なし）",
+          feature: "サブスクリプションではなく、対応デバイスを持っていれば追加料金なしで使える。",
+          fit: "対応のiPhoneなどを持っている人",
+          tags: ["free", "cheap"], memo: "対応デバイスがあれば追加料金なし",
+          caution: "条件：iPhone 15 Pro以降など、対応デバイスが必要です。"
+        }
+      ];
+
+      // ===== サービスの1行説明（同じサービスには同じ説明） =====
+      var DESCRIPTIONS = {
+        chatgpt: "対話型AIの代表格。文章・質問・アイデア・画像生成まで幅広くこなす",
+        claude: "文章の読み書きと長文の処理が得意なAI。自然な日本語に定評がある",
+        gemini: "GoogleのAI。検索やGoogleのサービスとの連携が強み",
+        muse: "MetaのAI。調べる・作る・任せるを1つのアプリでこなす",
+        grok: "X（旧Twitter）と一体になったAI。X上の話題やリアルタイム情報に強い",
+        poe: "GPTやClaudeなど複数のAIモデルを、1つの契約とポイントで使い分けられるサービス",
+        mistral: "フランスのMistral製AI。有料プランの安さと速さが売り",
+        microsoft: "WordやExcel、Outlookの中でCopilotのAI機能が使える、Microsoftの個人向けプラン",
+        perplexity: "出典リンクつきで答えてくれるAI検索。調べもの専用に近い",
+        deepseek: "中国のAI。チャットは完全無料で使えるのが最大の特徴",
+        kimi: "中国Moonshot AIのAI。とても長い文章を読み込ませるのが得意",
+        character: "キャラクターと会話するためのAI。雑談やロールプレイ向け",
+        notion: "メモと文書のアプリ。AI機能はBusinessプラン以上に含まれる",
+        youcom: "複数のAIモデルを切り替えて使えるAI検索",
+        qwen: "中国AlibabaのAI。無料でも機能が多く、有料プランも安い",
+        apple: "iPhoneやMacに標準で入っているAppleのAI。対応機種なら追加料金なし",
+        zai: "中国ZhipuのAI。開発者がプログラム用途で使う定額プランが中心"
+      };
+
+      var SERVICES = [
+        { key: "all", label: "すべて" },
+        { key: "chatgpt", label: "ChatGPT" },
+        { key: "claude", label: "Claude" },
+        { key: "gemini", label: "Gemini" },
+        { key: "muse", label: "Muse" },
+        { key: "grok", label: "Grok" },
+        { key: "poe", label: "Poe" },
+        { key: "mistral", label: "Mistral" },
+        { key: "microsoft", label: "Microsoft" },
+        { key: "perplexity", label: "Perplexity" },
+        { key: "deepseek", label: "DeepSeek" },
+        { key: "kimi", label: "Kimi" },
+        { key: "character", label: "Character.AI" },
+        { key: "notion", label: "Notion" },
+        { key: "youcom", label: "You.com" },
+        { key: "qwen", label: "Qwen" },
+        { key: "apple", label: "Apple" },
+        { key: "zai", label: "Z.ai" }
+      ];
+
+      var USES = [
+        { key: "writing", label: "文章づくり", badge: "文章づくり向き", hint: "文章づくりに向いたプランに印をつけました。" },
+        { key: "image", label: "画像を作りたい", badge: "画像向き", hint: "画像づかいに向いたプランに印をつけました。" },
+        { key: "search", label: "調べもの", badge: "調べもの向き", hint: "AI検索のPerplexityとYou.comに印をつけました。Perplexityは出典リンクつきで答えます。" },
+        { key: "office", label: "仕事のツールの中で", badge: "仕事ツール向き", hint: "Word・Excelの中でCopilotが使えるMicrosoft 365 Premiumと、Notion AIが含まれるNotion Businessに印をつけました。" },
+        { key: "x", label: "Xと一緒に", badge: "X向き", hint: "Xと一体のGrokに印をつけました。" },
+        { key: "multi", label: "いろんなモデルを試したい", badge: "モデル使い分け", hint: "複数のモデルを使い分けられるPoeとYou.comに印をつけました。" },
+        { key: "long", label: "長い文章を読ませたい", badge: "長文向き", hint: "長い文章の読み込みが得意なKimiに印をつけました。" },
+        { key: "character", label: "キャラクターと話したい", badge: "キャラ会話", hint: "キャラクターと会話するAI、Character.AIに印をつけました。" },
+        { key: "coding", label: "コードを書きたい", badge: "開発者向け", hint: "開発者向け（コーディング用）の定額プラン、Z.ai GLM Coding Plan Liteに印をつけました。一般向けチャットとは別物です。" },
+        { key: "cheap", label: "安さ重視", badge: "安さ重視", hint: "月額の安いプランと無料プランに印をつけました。" },
+        { key: "free", label: "とにかく無料で", badge: "無料", hint: "無料プランに印をつけました。ほとんどのサービスにあり、DeepSeekは完全無料、Qwenは無料プランから始められ、Apple Intelligenceは対応デバイスがあれば追加料金なしです。" }
+      ];
+
+      var BUDGETS = [
+        { label: "0円", max: 0 },
+        { label: "〜1,000円", max: 1000 },
+        { label: "〜1,500円", max: 1500 },
+        { label: "〜3,000円", max: 3000 },
+        { label: "〜5,000円", max: 5000 },
+        { label: "〜16,000円", max: 16000 },
+        { label: "上限なし", max: Infinity }
+      ];
+
+      var USD_NOTE = "※ドル請求なので、実際の金額は為替で変わります";
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+
+      // ===== プランカード描画（検体カード） =====
+      var cardsWrap = document.getElementById("planCards");
+      var cardEls = PLANS.map(function (p, idx) {
+        var card = el("article", "card");
+        card.dataset.yen = p.yen;
+        card.dataset.svc = p.svc;
+        card.dataset.tags = p.tags.join(" ");
+
+        var top = el("div", "card-top");
+        var num = ("0" + (idx + 1)).slice(-2);
+        top.appendChild(el("span", "spec-no", "PLAN No." + num));
+        top.appendChild(el("span", "svc", p.service));
+        var badges = el("span", "badges");
+        badges.appendChild(el("span", "badge budget", "予算内"));
+        var useBadge = el("span", "badge use", "");
+        useBadge.dataset.role = "use-badge";
+        badges.appendChild(useBadge);
+        top.appendChild(badges);
+        top.appendChild(el("span", "stamp", "検証済み"));
+        card.appendChild(top);
+
+        if (DESCRIPTIONS[p.svc]) card.appendChild(el("p", "svc-desc", DESCRIPTIONS[p.svc]));
+        card.appendChild(el("h3", "plan-name", p.plan));
+        card.appendChild(el("p", "price", p.price));
+        if (p.priceSub) card.appendChild(el("p", "price-sub", p.priceSub));
+        card.appendChild(el("p", "feature", p.feature));
+        if (p.caution) card.appendChild(el("p", "caution", p.caution));
+        if (p.usd) card.appendChild(el("p", "usd-note", USD_NOTE));
+        if (p.note) card.appendChild(el("p", "usd-note", p.note));
+        var fit = el("p", "fit");
+        fit.appendChild(el("b", null, "向いている人："));
+        fit.appendChild(document.createTextNode(p.fit));
+        card.appendChild(fit);
+
+        cardsWrap.appendChild(card);
+        return card;
+      });
+
+      // ===== 比較表描画（安い順） =====
+      var tbody = document.getElementById("tableBody");
+      var sorted = PLANS.slice().sort(function (a, b) { return a.yen - b.yen; });
+      // 無料プランは1行にまとめる
+      var rows = [];
+      var freeRow = null;
+      var freeShorts = [];
+      sorted.forEach(function (p) {
+        if (p.free) {
+          if (freeShorts.indexOf(p.short) < 0) freeShorts.push(p.short);
+          if (!freeRow) {
+            freeRow = { plan: "無料プラン", svc: "", price: "0円", memo: "DeepSeekは完全無料／Poeは毎日ポイント付与／Character.AIは広告あり／Muse・Grok・Perplexityは制限つき" };
+            rows.push(freeRow);
+          }
+        } else {
+          rows.push({ plan: p.plan, svc: p.service, price: p.tablePrice, memo: p.memo });
+        }
+      });
+      if (freeRow) freeRow.svc = freeShorts.join("／");
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td");
+        td1.appendChild(el("span", "t-plan", r.plan));
+        td1.appendChild(el("span", "t-svc", r.svc));
+        var td2 = el("td", "price-cell", r.price);
+        var td3 = el("td", "memo", r.memo);
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+        tbody.appendChild(tr);
+      });
+
+      // ===== 予算スライダー =====
+      var range = document.getElementById("budgetRange");
+      var budgetValue = document.getElementById("budgetValue");
+      var budgetResult = document.getElementById("budgetResult");
+      var ticksWrap = document.getElementById("budgetTicks");
+      var tickBtns = BUDGETS.map(function (b, i) {
+        var btn = el("button", null, b.label);
+        btn.type = "button";
+        btn.addEventListener("click", function () { range.value = i; applyBudget(i); });
+        ticksWrap.appendChild(btn);
+        return btn;
+      });
+
+      function applyBudget(i) {
+        var b = BUDGETS[i];
+        budgetValue.textContent = b.label === "上限なし" ? "上限なし" : (b.max === 0 ? "0円（無料だけ）" : b.label + "まで");
+        tickBtns.forEach(function (btn, j) { btn.classList.toggle("on", j === i); });
+        var count = 0;
+        cardEls.forEach(function (card) {
+          var yen = Number(card.dataset.yen);
+          var inB = yen <= b.max;
+          if (inB && !card.classList.contains("hidden")) count++;
+          card.classList.toggle("in-budget", inB && b.max !== Infinity);
+          card.classList.toggle("dim", !inB);
+        });
+        if (b.max === Infinity) {
+          budgetResult.innerHTML = "表示中の <b>" + count + "</b> プランすべてが対象です";
+        } else {
+          budgetResult.innerHTML = "予算内で使えるのは <b>" + count + "</b> プラン";
+        }
+      }
+      range.addEventListener("input", function () { applyBudget(Number(range.value)); });
+
+      // ===== サービスで絞る =====
+      var svcChipsWrap = document.getElementById("svcChips");
+      var svcCount = document.getElementById("svcCount");
+      var activeSvc = "all";
+      SERVICES.forEach(function (s) {
+        var btn = el("button", "chip svc-chip", s.label);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", s.key === "all" ? "true" : "false");
+        if (s.key === "all") btn.classList.add("on");
+        btn.addEventListener("click", function () {
+          activeSvc = s.key;
+          svcChipsWrap.querySelectorAll(".chip").forEach(function (c) {
+            var on = c === btn;
+            c.classList.toggle("on", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          var shown = 0;
+          cardEls.forEach(function (card) {
+            var show = activeSvc === "all" || card.dataset.svc === activeSvc;
+            card.classList.toggle("hidden", !show);
+            if (show) shown++;
+          });
+          svcCount.textContent = activeSvc === "all"
+            ? "全" + PLANS.length + "プランを表示中"
+            : s.label + "のプラン " + shown + "件を表示中";
+          applyBudget(Number(range.value));
+        });
+        svcChipsWrap.appendChild(btn);
+      });
+      svcCount.textContent = "全" + PLANS.length + "プランを表示中";
+      applyBudget(BUDGETS.length - 1);
+
+      // ===== 使い方チップ =====
+      var chipsWrap = document.getElementById("useChips");
+      var chipHint = document.getElementById("chipHint");
+      var activeUse = null;
+      USES.forEach(function (u) {
+        var btn = el("button", "chip", u.label);
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", function () {
+          var turningOff = activeUse === u.key;
+          activeUse = turningOff ? null : u.key;
+          chipsWrap.querySelectorAll(".chip").forEach(function (c) {
+            var on = !turningOff && c === btn;
+            c.classList.toggle("on", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          cardEls.forEach(function (card, idx) {
+            var match = activeUse && PLANS[idx].tags.indexOf(activeUse) >= 0;
+            card.classList.toggle("marked", !!match);
+            var badge = card.querySelector('[data-role="use-badge"]');
+            if (badge) badge.textContent = match ? u.badge : "";
+          });
+          chipHint.textContent = activeUse ? u.hint : "";
+        });
+        chipsWrap.appendChild(btn);
+      });
+
+      // ===== シェア文コピー =====
+      var copyBtn = document.getElementById("copyBtn");
+      var shareText = document.getElementById("shareText").textContent.trim();
+      copyBtn.addEventListener("click", function () {
+        function done() {
+          copyBtn.textContent = "コピーしました";
+          copyBtn.classList.add("done");
+          setTimeout(function () {
+            copyBtn.textContent = "シェア文をコピーする";
+            copyBtn.classList.remove("done");
+          }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = shareText;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    </script>
+  </body>
+</html>
