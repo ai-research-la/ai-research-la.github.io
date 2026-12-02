@@ -155,6 +155,40 @@
       }
       .qf b { color: var(--blue-deep); font-size: 16.5px; }
 
+      /* ---------- Guide banner (hero 直下) ---------- */
+      .guide-banner {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1.5px solid var(--navy);
+        border-left: 6px solid var(--yellow);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 12px 14px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .guide-banner .gb-tag {
+        flex: none; font-size: 11.5px; font-weight: 700; color: #16294f; background: var(--yellow);
+        border-radius: 4px; padding: 4px 9px; box-shadow: inset 0 0 0 1.5px #16294f;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+      }
+      .guide-banner .gb-text {
+        flex: 1 1 260px; margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink);
+      }
+      .guide-banner .gb-text b { color: var(--blue-deep); }
+      .guide-banner .gb-btn {
+        flex: none; display: inline-flex; align-items: center; min-height: 44px;
+        padding: 10px 16px; border-radius: 8px; text-decoration: none;
+        background: var(--navy); color: var(--bg);
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 14.5px;
+        box-shadow: 0 2px 0 rgba(22, 41, 79, 0.30); line-height: 1.3; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .guide-banner .gb-btn { color: #0a1428; } }
+      .guide-banner .gb-btn:active { background: var(--blue-deep); }
+      @media (max-width: 560px) {
+        .guide-banner { align-items: flex-start; }
+        .guide-banner .gb-btn { width: 100%; justify-content: center; }
+      }
+
       /* ---------- Sections : report rules ---------- */
       section { margin-top: 40px; }
       h2 {
@@ -349,6 +383,32 @@
       .link-card .lc-title { font-weight: 700; font-size: 15.5px; line-height: 1.45; }
       .link-card .lc-arrow { margin-left: auto; color: var(--blue); font-weight: 800; flex: none; }
 
+      /* ---------- Guide cards : lab tools & articles ---------- */
+      .guide-cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 680px) { .guide-cards { grid-template-columns: 1fr 1fr 1fr; } }
+      a.guide-card {
+        display: flex; flex-direction: column; gap: 8px; text-decoration: none;
+        background: var(--surface); border: 1.5px solid var(--navy); color: var(--ink);
+        border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+        min-height: 56px;
+      }
+      a.guide-card:active { background: var(--blue-pale); }
+      .guide-card .gc-tag {
+        align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--bg); background: var(--navy);
+        border-radius: 4px; padding: 4px 9px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em;
+      }
+      @media (prefers-color-scheme: dark) { .guide-card .gc-tag { color: #0a1428; } }
+      .guide-card .gc-tag.tool { background: var(--yellow); color: #16294f; box-shadow: inset 0 0 0 1.5px #16294f; }
+      .guide-card .gc-title {
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900;
+        font-size: 17.5px; line-height: 1.4; color: var(--blue-deep);
+      }
+      .guide-card .gc-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
+      .guide-card .gc-arrow {
+        margin-top: auto; color: var(--blue); font-weight: 800; font-size: 14px;
+      }
+
       /* ---------- Share ---------- */
       .share-box {
         background: var(--blue-pale); border: 1.5px dashed var(--navy);
@@ -402,6 +462,7 @@
           <a href="#use">使い方で選ぶ</a>
           <a href="#table">比較表</a>
           <a href="#links">関連リンク</a>
+          <a href="#lab">ツール・記事</a>
         </nav>
       </div>
     </header>
@@ -414,6 +475,12 @@
           <div class="qf"><span class="qf-tag">DATA 01</span>掲載プラン総数は <b>全35プラン</b>（18サービス分）</div>
           <div class="qf"><span class="qf-tag">DATA 02</span>最終確認日：<b>2026年11月30日</b>（公式情報で確認）</div>
         </div>
+      </div>
+
+      <div class="guide-banner" role="note" aria-label="AI選び診断の案内">
+        <span class="gb-tag">診断</span>
+        <p class="gb-text">料金で迷ったら、<b>5つの質問で自分に合うAIが分かる診断</b>もあります。</p>
+        <a class="gb-btn" href="https://muse.ai/s/aixuan-bizhen-duan-turu-mz6x05wxzxyxhtxk/c9WQJQU2SO-dGoMu8Z24iEl0k7brqOPyzIp-2Z76n5I" target="_blank" rel="noopener">AI選び診断をやってみる →</a>
       </div>
 
       <section aria-labelledby="h-budget">
@@ -507,6 +574,31 @@
         <div class="panel">
           <p class="about-text">「AI料金まるわかり比較」は、AI比較ラボが各サービスの公式情報を確認して、料金を円の目安で整理したサイトです。ドル建てのプランは、目安の円換算を併記しています。</p>
           <p class="about-text">料金やプラン内容は変わることがあります。申し込みの前に、必ず公式サイトで最新の料金を確認してください。</p>
+        </div>
+      </section>
+
+      <section id="lab" aria-labelledby="h-lab">
+        <h2 id="h-lab"><span class="num">09</span>AI比較ラボのツールと記事<span class="h-en">Lab Tools</span></h2>
+        <p class="sec-lead">料金を比べたあとは、診断・プロンプト集・記事で、選び方と使い方までどうぞ。</p>
+        <div class="guide-cards">
+          <a class="guide-card" href="https://muse.ai/s/aixuan-bizhen-duan-turu-mz6x05wxzxyxhtxk/c9WQJQU2SO-dGoMu8Z24iEl0k7brqOPyzIp-2Z76n5I" target="_blank" rel="noopener">
+            <span class="gc-tag tool">診断</span>
+            <span class="gc-title">AI選び診断</span>
+            <span class="gc-desc">5つの質問で、自分に合うAIとプランの目安が分かる診断。</span>
+            <span class="gc-arrow">開く →</span>
+          </a>
+          <a class="guide-card" href="https://muse.ai/s/prompt-library-xsc6x0cxxxvaxjaxq/f9LjmfX3VM93YhCz1DVICyN4DSsCyzb4RDkK_x58aXY" target="_blank" rel="noopener">
+            <span class="gc-tag tool">ツール</span>
+            <span class="gc-title">プロンプト集</span>
+            <span class="gc-desc">全部自分で試してから載せている、コピペで使えるプロンプト集。</span>
+            <span class="gc-arrow">開く →</span>
+          </a>
+          <a class="guide-card" href="https://note.com/ai_research_labo" target="_blank" rel="noopener">
+            <span class="gc-tag">note</span>
+            <span class="gc-title">note（AI比較ラボ）</span>
+            <span class="gc-desc">AIツールの比較・レビュー記事はこちら。</span>
+            <span class="gc-arrow">開く →</span>
+          </a>
         </div>
       </section>
 
